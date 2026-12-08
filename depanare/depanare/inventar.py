@@ -27,6 +27,7 @@ def pe_servicii(tinte):
             grupe[serviciu] = []
         grupe[serviciu].append(p)
     return grupe
+    return grupe
 
 
 def peste_prag(tinte, prag):
