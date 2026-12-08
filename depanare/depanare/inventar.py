@@ -22,7 +22,8 @@ def pe_servicii(tinte):
             print(f"sar peste {t['gazda']} : port invalid {t['port']}")
             continue
         serviciu = t.get("serviciu", "necunoscut")
-        grupe[serviciu] = []
+        if serviciu not in grupe:
+            grupe[serviciu] = []
         grupe[serviciu].append(p)
     return grupe
 
