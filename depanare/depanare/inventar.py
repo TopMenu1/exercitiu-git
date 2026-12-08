@@ -11,7 +11,7 @@ def port_valid(val):
     try:
         return int(val)
     except (ValueError, TypeError):
-    return None
+        return None
 
 
 def pe_servicii(tinte):
