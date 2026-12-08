@@ -23,6 +23,7 @@ def pe_servicii(tinte):
             continue
         serviciu = t.get("serviciu", "necunoscut")
         if serviciu not in grupe:
+            if serviciu not in grupe:
             grupe[serviciu] = []
         grupe[serviciu].append(p)
     return grupe
