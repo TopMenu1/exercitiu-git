@@ -24,6 +24,7 @@ def pe_servicii(tinte):
         serviciu = t.get("serviciu", "necunoscut")
         grupe[serviciu] = []
         grupe[serviciu].append(p)
+    return grupe
 
 
 def peste_prag(tinte, prag):
