@@ -2,7 +2,7 @@ import argparse
 import json
 
 
-def incarca(cale)
+def incarca(cale):
     with open(cale, encoding="utf-8") as f:
         return json.load(f)
 
@@ -11,7 +11,7 @@ def port_valid(val):
     try:
         return int(val)
     except (ValueError, TypeError):
-    return None
+        return None
 
 
 def pe_servicii(tinte):
@@ -21,29 +21,31 @@ def pe_servicii(tinte):
         if p is None:
             print(f"sar peste {t['gazda']} : port invalid {t['port']}")
             continue
-        serviciu = t["serviciu"]
-        grupe[serviciu] = []
+        serviciu = t.get("serviciu", "necunoscut")
+        if serviciu not in grupe:
+            grupe[serviciu] = []
         grupe[serviciu].append(p)
+    return grupe
 
 
 def peste_prag(tinte, prag):
     """Lista gazdelor cu un port mai mare decat pragul."""
     rezultat = []
     for t in tinte:
-        port = int(t["port"])
-        if port > prag:
+        port = port_valid(t["port"])
+        if port is not None and port > prag:
             rezultat.append(t["gazda"])
-        return rezultat
+    return rezultat
 
 
 def main():
     p = argparse.ArgumentParser()
     p.add_argument("fisier")
-    p.add_argument("--prag", default=1000)
+    p.add_argument("--prag", type=int, default=1024)
     a = p.parse_args()
 
     tinte = incarca(a.fisier)
-    print("Tinte citite: " + len(tinta))
+    print(f"Tinte citite: {len(tinte)}")
 
     grupe = pe_servicii(tinte)
     for serviciu, porturi in grupe.items():
